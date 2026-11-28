@@ -1,0 +1,12 @@
+.flushnet-ai-floating{position:fixed;bottom:18px;z-index:2147482000;max-width:calc(100vw - 36px);font-family:system-ui,-apple-system,Arial,sans-serif}
+.flushnet-ai-right{right:18px}.flushnet-ai-left{left:18px}
+.flushnet-ai-panel{width:min(420px,calc(100vw - 36px));height:min(650px,calc(100dvh - 100px));margin-bottom:9px;overflow:hidden;border-radius:13px;background:#fff;box-shadow:0 12px 40px rgba(10,33,59,.32)}
+.flushnet-ai-panel[hidden]{display:none!important}.flushnet-ai-toggle{padding:13px 19px;border:0;border-radius:25px;background:#1468b4;color:#fff;font:600 14px system-ui,-apple-system,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(12,48,83,.25)}
+.flushnet-ai-toggle:focus-visible{outline:3px solid #ffbd55;outline-offset:3px}.flushnet-ai-inline{max-width:100%;min-width:0}
+@media(max-width:767px){.flushnet-ai-desktop-only{display:none!important}}
+
+.flushnet-ai-panel{display:flex;flex-direction:column}
+.flushnet-ai-panel-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#f3f7fc;color:#193951;font-size:12px}
+.flushnet-ai-panel-bar a,.flushnet-ai-open a{color:#1468b4}
+.flushnet-ai-frame-holder{flex:1;min-height:0}
+.flushnet-ai-open{font-size:12px;text-align:right;margin:4px 0 12px}

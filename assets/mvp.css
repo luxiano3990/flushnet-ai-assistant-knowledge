@@ -1,0 +1,22 @@
+.flushnet-mvp{box-sizing:border-box;background:#fff;color:#182e41;border:1px solid #d5dfeb;border-radius:14px;display:flex;flex-direction:column;height:min(var(--fn-ai-h,600px),78vh);min-height:320px;font:14px/1.5 system-ui,-apple-system,Arial,sans-serif;overflow:hidden}
+.flushnet-mvp *{box-sizing:border-box}
+.flushnet-mvp-title{padding:13px 16px;background:#eef5fc;color:#15395a;font-weight:700}
+.flushnet-mvp-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:110px}
+.flushnet-mvp-note{color:#5b6c79;margin:0}
+.flushnet-mvp-msg{max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;padding:9px 11px;background:#f0f4f8}
+.flushnet-mvp-user{align-self:flex-end;background:#e5f1ff}
+.flushnet-mvp-assistant{align-self:flex-start}
+.flushnet-mvp-sources{font-size:11px;color:#4c5b66}
+.flushnet-mvp-sources a{color:#1467ac;text-decoration:underline}
+.flushnet-mvp-status{padding:3px 12px;color:#536579;font-size:12px;margin:0}
+.flushnet-mvp-form{padding:8px 11px;display:flex;align-items:flex-end;gap:8px;border-top:1px solid #e4eaf0}
+.flushnet-mvp-input{flex:1;resize:vertical;min-width:0;max-height:150px;border:1px solid #b9c8d8;border-radius:8px;padding:8px;font:inherit;color:#162d43;background:#fff}
+.flushnet-mvp-send,.flushnet-mvp-stop{border:0;border-radius:8px;background:#1368b8;color:#fff;padding:9px 13px;font-weight:600;cursor:pointer}
+.flushnet-mvp-stop{background:#6d7886}
+.flushnet-mvp-send:disabled{opacity:.5;cursor:wait}
+.flushnet-mvp-privacy{padding:4px 12px 10px;font-size:11px;color:#536579}
+.flushnet-mvp-privacy summary{cursor:pointer}
+.flushnet-mvp-panel[hidden]{display:none!important}
+.flushnet-mvp-floating .flushnet-mvp-panel{width:min(415px,calc(100vw - 32px));height:min(635px,calc(100dvh - 100px));margin-bottom:8px;background:white;box-shadow:0 12px 35px #15344f40;border-radius:14px;overflow:hidden}
+.flushnet-mvp-floating .flushnet-mvp{height:100%;min-height:0;border:0}
+@media(max-width:550px){.flushnet-mvp-floating .flushnet-mvp-panel{height:calc(100dvh - 110px)}}
