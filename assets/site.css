@@ -10,3 +10,7 @@
 .flushnet-ai-panel-bar a,.flushnet-ai-open a{color:#1468b4}
 .flushnet-ai-frame-holder{flex:1;min-height:0}
 .flushnet-ai-open{font-size:12px;text-align:right;margin:4px 0 12px}
+
+.flushnet-hosted-frame{width:100%;height:100%;border:0;border-radius:12px}
+
+.flushnet-ai-inline .flushnet-hosted-frame{height:auto;min-height:350px}.flushnet-ai-inline .flushnet-hosted-frame[height]{height:revert}

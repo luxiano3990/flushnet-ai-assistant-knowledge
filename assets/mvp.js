@@ -134,7 +134,7 @@ async function byokAsk(config,q,role,history,progress,signal){
   form.set('nonce',config.nonce);
   form.set('question',q);
   form.set('role',role);
-  form.set('history',JSON.stringify(history.slice(-4)));
+  form.set('consent','1');
   const response=await fetch(config.ajax,{method:'POST',body:form,credentials:'same-origin',cache:'no-store',signal,
     headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}});
   const result=await response.json().catch(()=>null);
@@ -168,6 +168,7 @@ function setup(root){
     e.preventDefault();
     const q=input.value.trim();
     if(!q||busy||q.length>800)return;
+    if(!root.querySelector('.flushnet-mvp-allow')?.checked){report(root,'Please allow the described AI processing first.');return;}
     message(log,'user',q);input.value='';
     if(greeting(q)){
       message(log,'assistant',greetingAnswer(q,docs.length>0));

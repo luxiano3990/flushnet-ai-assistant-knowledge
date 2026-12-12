@@ -216,6 +216,7 @@ final class Flushnet_AI_MVP {
           <p class="flushnet-mvp-status" role="status">Ready.</p>
           <form class="flushnet-mvp-form">
             <textarea class="flushnet-mvp-input" rows="2" maxlength="800" aria-label="Your question" placeholder="Ask your question" required></textarea>
+            <label class="flushnet-mvp-consent"><input type="checkbox" class="flushnet-mvp-allow" required> <?php echo esc_html($o['mode']==='included'?'Allow initial AI component retrieval from Hugging Face when needed.':'Allow my question and relevant public knowledge to be sent to the configured AI provider.'); ?></label>
             <button class="flushnet-mvp-send" type="submit">Send</button>
             <button class="flushnet-mvp-stop" type="button" hidden>Stop</button>
           </form>
@@ -252,6 +253,7 @@ final class Flushnet_AI_MVP {
             wp_send_json_error(array('message'=>'Request validation failed.'),403);
         }
         if (self::cfg()['mode']!=='byok')wp_send_json_error(array('message'=>'BYOK is not enabled.'),403);
+        if (!isset($_POST['consent']) || sanitize_text_field(wp_unslash($_POST['consent']))!=='1')wp_send_json_error(array('message'=>'External processing consent is required.'),403);
         if (self::limited())wp_send_json_error(array('message'=>'Request rate limit reached. Try again later.'),429);
         $origin=isset($_SERVER['HTTP_ORIGIN'])?esc_url_raw(wp_unslash($_SERVER['HTTP_ORIGIN'])):'';
         if ($origin && wp_parse_url($origin,PHP_URL_HOST)!==wp_parse_url(home_url(),PHP_URL_HOST)) {

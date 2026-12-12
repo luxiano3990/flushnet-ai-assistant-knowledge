@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Flushnet AI Assistant & Knowledge
  * Description: Flushnet AI website Assistant with an approved Knowledge Base, Included AI and optional BYOK. Legacy published assistants remain supported.
- * Version: 1.3.6
+ * Version: 1.3.9
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Flushnet AI
@@ -15,7 +15,7 @@ require_once __DIR__.'/includes/license.php';
 
 final class Flushnet_AI_WordPress {
     const OPTION = 'flushnet_ai_settings';
-    const VERSION = '1.3.6';
+    const VERSION = '1.3.9';
     private static function defaults() {
         return array('enabled'=>0,'type'=>'assistant','agent_id'=>'','position'=>'right','label'=>'','mobile'=>1);
     }
@@ -152,8 +152,9 @@ final class Flushnet_AI_WordPress {
         $url=self::widget_url($type,$agent);
         if (!$url) { return current_user_can('manage_options') ? '<p>Flushnet AI: Set a valid, published Agent ID in Settings.</p>' : ''; }
         $height=max(350,min(1100,absint($a['height'])));
+        wp_enqueue_script('flushnet-ai-hosted-widget',plugins_url('assets/hosted-widget.js',__FILE__),array(),self::VERSION,true);
         wp_enqueue_style('flushnet-ai-site');
-        return '<div class="flushnet-ai-inline"><iframe title="'.esc_attr($type==='advisor'?'Flushnet AI Advisor':'Flushnet AI Assistant').'" src="'.esc_url($url).'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:'.esc_attr($height).'px;border:0;border-radius:12px"></iframe><p class="flushnet-ai-open"><a href="'.esc_url($url).'" target="_blank" rel="noopener noreferrer">Open chat in a new tab</a></p></div>';
+        return '<div class="flushnet-ai-inline" data-hosted-url="'.esc_url($url).'" data-height="'.esc_attr($height).'"><p>Hosted assistant: opening connects to Flushnet and may transmit your questions. <a href="https://www.flushnet.net/api/privacy.php" target="_blank" rel="noopener noreferrer">Privacy</a></p><button type="button" class="flushnet-hosted-open">Open hosted chat</button><div class="flushnet-ai-frame-holder"></div></div>';
     }
     public static function floating() {
         if (is_admin()) { return; }
@@ -170,29 +171,13 @@ final class Flushnet_AI_WordPress {
         wp_enqueue_style('flushnet-ai-site');
         $label=$o['label']!=='' ? $o['label'] : ($type==='advisor'?'Find a solution':'Chat with us');
         $id='flushnet-ai-'.$type;
+        wp_enqueue_script('flushnet-ai-hosted-widget',plugins_url('assets/hosted-widget.js',__FILE__),array(),self::VERSION,true);
         ?>
-        <div id="<?php echo esc_attr($id); ?>" class="flushnet-ai-floating flushnet-ai-<?php echo esc_attr($o['position']); ?><?php echo esc_attr(!$o['mobile']?' flushnet-ai-desktop-only':''); ?>">
-           <div class="flushnet-ai-panel" id="<?php echo esc_attr($id); ?>-panel" hidden><div class="flushnet-ai-panel-bar"><span><?php echo esc_html($type==='advisor'?'AI Advisor':'AI Assistant'); ?></span><a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer">Open full page</a></div><div class="flushnet-ai-frame-holder"></div></div>
+        <div id="<?php echo esc_attr($id); ?>" data-hosted-url="<?php echo esc_url($url); ?>" class="flushnet-ai-floating flushnet-ai-<?php echo esc_attr($o['position']); ?><?php echo esc_attr(!$o['mobile']?' flushnet-ai-desktop-only':''); ?>">
+           <div class="flushnet-ai-panel" id="<?php echo esc_attr($id); ?>-panel" hidden><div class="flushnet-ai-panel-bar"><span><?php echo esc_html($type==='advisor'?'AI Advisor':'AI Assistant'); ?></span><a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer">Open full page</a></div><p>Opening connects to Flushnet. <a href="https://www.flushnet.net/api/privacy.php" target="_blank" rel="noopener noreferrer">Privacy</a></p><div class="flushnet-ai-frame-holder"></div></div>
            <button type="button" class="flushnet-ai-toggle" aria-controls="<?php echo esc_attr($id); ?>-panel" aria-expanded="false" data-label="<?php echo esc_attr($label); ?>"><?php echo esc_html($label); ?></button>
         </div>
-        <script>
-        (function(){'use strict';
-          var root=document.getElementById(<?php echo wp_json_encode($id); ?>);
-          if(!root)return;
-          var panel=root.querySelector('.flushnet-ai-panel'),holder=root.querySelector('.flushnet-ai-frame-holder'),btn=root.querySelector('.flushnet-ai-toggle'),loaded=false;
-          btn.addEventListener('click',function(){
-            var show=panel.hidden;panel.hidden=!show;btn.setAttribute('aria-expanded',String(show));
-            btn.textContent=show?'Close chat':btn.getAttribute('data-label');
-            if(show&&!loaded){var f=document.createElement('iframe');f.src=<?php echo wp_json_encode($url); ?>;
-              f.title=<?php echo wp_json_encode($type==='advisor'?'Flushnet AI Advisor':'Flushnet AI Assistant'); ?>;
-              f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-              f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox');
-              f.setAttribute('loading','eager');f.style.cssText='width:100%;height:100%;border:0;border-radius:12px';holder.appendChild(f);loaded=true;
-            }
-          });
-          document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;btn.textContent=btn.getAttribute('data-label');btn.setAttribute('aria-expanded','false');btn.focus();}});
-        })();
-        </script>
+
         <?php
     }
 }
